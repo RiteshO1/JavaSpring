@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:annotation-config />
+
+	<bean id="e1" name="engine" class="com.itp.model.Engine" scope = "prototype">
+		<constructor-arg value="petrol"></constructor-arg>
+		<constructor-arg value="2500"></constructor-arg>
+		<constructor-arg value="2.5"></constructor-arg>
+		
+	</bean>
+	
+	
+	<bean id="e2" class="com.itp.model.Engine" >
+	<property name="engineType">
+	<value>Diesel</value>
+	</property>
+	
+	<property name="engineCC">
+	<value>3000</value>
+	</property>
+	
+	<property name="litre">
+	<value>3.0</value>
+	</property>
+	
+	
+	</bean>
+	
+	
+	<bean id="g1" name="gear" class="com.itp.model.Gear">
+		<constructor-arg value="Automatic"></constructor-arg>
+		<constructor-arg value="Vishal"></constructor-arg>
+		<constructor-arg value="8"></constructor-arg>
+		
+	</bean>
+	
+	<bean id="g2" class="com.itp.model.Gear" >
+	<property name="gearType">
+	<value>Manual</value>
+	</property>
+	
+	<property name="gearMfgName">
+	<value>Sushant</value>
+	</property>
+	
+	<property name="gearLever">
+	<value>10</value>
+	</property>
+	</bean>
+	
+
+	
+	<bean id="c1" class="com.itp.model.Car">
+		<constructor-arg value="Amaze"></constructor-arg>
+		<constructor-arg value="Honda"></constructor-arg>
+		<constructor-arg value="200"></constructor-arg>
+			<constructor-arg ref="e2"></constructor-arg>
+		<constructor-arg ref="g2"></constructor-arg>
+		
+	</bean>
+		
+	<bean id="c2" class="com.itp.model.Car">
+		
+		<property name="modelName">
+		<value>Velfire</value>
+		</property>
+		<property name="manufName">
+		<value>Toyota</value>
+		</property>
+		<property name="price">
+		<value>500</value>
+		</property>
+		<property name="engine" ref="e1">		</property>
+		<property name="gear" ref="g1">		</property>
+	</bean>
+	
+	<bean id="c3" class="com.itp.model.Car" autowire="byName">
+	
+		<constructor-arg value="Amaze"></constructor-arg>
+		<constructor-arg value="Honda"></constructor-arg>
+		<constructor-arg value="200"></constructor-arg>
+		
+	</bean>
+	
+	<bean id="l1" class="com.itp.model.Laptop" > <!-- init-method="abc" destroy-method="xyz">-->
+	    <constructor-arg value="2"></constructor-arg>
+		<constructor-arg value="HP"></constructor-arg>
+		<constructor-arg value="Victus"></constructor-arg>
+		<constructor-arg value="6"></constructor-arg>
+		<constructor-arg value="70000"></constructor-arg>
+		
+		
+	</bean>
+	
+
+	
+	
+	
+	
+
+</beans>
+

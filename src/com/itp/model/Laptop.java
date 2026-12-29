@@ -7,8 +7,11 @@ import java.sql.SQLException;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
+import org.springframework.stereotype.Component;
+
 import com.itp.db.MySQLDBConnection;
 
+@Component //it will use the default constructor of Laptop class
 public class Laptop //implements InitializingBean,DisposableBean
 {
 	private int id;

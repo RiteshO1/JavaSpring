@@ -1,12 +1,19 @@
 package com.itp.model;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+
 public class Car {
 	
 	private String modelName;
 	private String manufName;
 	private double price;
 	
+	@Autowired
+	@Qualifier("e1")
 	private Engine engine;
+	@Autowired
+	@Qualifier("g1")
 	private Gear gear;
 	
 	
@@ -18,6 +25,7 @@ public class Car {
 		this.engine = engine;
 		this.gear = gear;
 	}
+	
 	public Car(String modelName, String manufName, double price) {
 		super();
 		this.modelName = modelName;

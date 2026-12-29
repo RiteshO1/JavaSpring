@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:context="http://www.springframework.org/schema/context"
@@ -89,7 +89,7 @@
 		
 	</bean>
 	
-	<bean id="l1" class="com.itp.model.Laptop" > <!-- init-method="abc" destroy-method="xyz">-->
+	<bean id="l1" class="com.itp.model.Laptop" >  init-method="abc" destroy-method="xyz">
 	    <constructor-arg value="2"></constructor-arg>
 		<constructor-arg value="HP"></constructor-arg>
 		<constructor-arg value="Victus"></constructor-arg>
@@ -107,3 +107,4 @@
 
 </beans>
 
+-->

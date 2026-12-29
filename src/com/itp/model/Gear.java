@@ -42,4 +42,8 @@ public class Gear{
 	public String toString() {
 		return "Gear [gearType=" + gearType + ", gearMfgName=" + gearMfgName + ", gearLever=" + gearLever + "]";
 	}
+	
+	public void abc() {
+		System.out.println("Good morning");
+	}
 }
